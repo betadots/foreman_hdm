@@ -43,6 +43,9 @@ Go to Foreman and Refresh the Smart Proxy features.
 
 Within the nodes or node groups you can now set the HDM Smart Proxy.
 
+Hosts inherit the setting from their hostgroup unless a different proxy is
+selected on the host.
+
 When you now select a node, you will see an HDM tab.
 
 ## TODO

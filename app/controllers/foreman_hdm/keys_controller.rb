@@ -3,17 +3,17 @@ module ForemanHdm
     before_action :find_host
 
     def index
-      render json: proxy.keys(@host)
+      render body: proxy.keys(@host).as_json, content_type: 'application/json'
     end
 
     def show
-      render json: proxy.key(@host, params[:id])
+      render body: proxy.key(@host, params[:id]).as_json, content_type: 'application/json'
     end
 
     private
 
     def proxy
-      ::ProxyAPI::Hdm.new(url: @host.hdm_proxy.url)
+      ::ProxyAPI::Hdm.new(url: (@host.hdm_proxy.presence || @host.hostgroup.hdm_proxy).url)
     end
 
     def find_host
