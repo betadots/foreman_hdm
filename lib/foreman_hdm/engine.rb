@@ -9,6 +9,11 @@ module ForemanHdm
     config.autoload_paths += Dir["#{config.root}/app/models/concerns"]
     config.autoload_paths += Dir["#{config.root}/app/overrides"]
 
+    config.to_prepare do
+      ::Hostgroup.include ForemanHdm::Extensions::Hostgroup
+      ::Host::Managed.prepend ForemanHdm::Extensions::Host
+    end
+
     # Add any db migrations
     initializer 'foreman_hdm.load_app_instance_data' do |app|
       ForemanHdm::Engine.paths['db/migrate'].existent.each do |path|
@@ -24,6 +29,8 @@ module ForemanHdm
           # Add Global files for extending foreman-core components and routes
           register_global_js_file 'global'
 
+          extend_rabl_template 'api/v2/hosts/main', 'api/v2/hosts/hdm'
+
           # Add permissions
           security_block :foreman_hdm do
             permission :view_foreman_hdm, { :'foreman_hdm/keys' => %i[index show] }
@@ -33,6 +40,12 @@ module ForemanHdm
           role 'ForemanHdm', [:view_foreman_hdm]
 
           smart_proxy_for Host::Managed, :hdm_proxy,
+            feature: 'Hdm',
+            label: N_('HDM Proxy'),
+            description: N_('Smart proxy to access HDM'),
+            api_description: N_('ID of HDM Proxy')
+
+          smart_proxy_for Hostgroup, :hdm_proxy,
             feature: 'Hdm',
             label: N_('HDM Proxy'),
             description: N_('Smart proxy to access HDM'),
