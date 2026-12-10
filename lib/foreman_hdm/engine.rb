@@ -10,7 +10,7 @@ module ForemanHdm
     config.autoload_paths += Dir["#{config.root}/app/overrides"]
 
     config.to_prepare do
-      ::Hostgroup.include ForemanHdm::Extensions::Hostgroup
+      ::Hostgroup.prepend ForemanHdm::Extensions::Hostgroup
       ::Host::Managed.prepend ForemanHdm::Extensions::Host
     end
 
